@@ -3,6 +3,27 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
+<!-- seo:start -->
+<link rel="canonical" href="https://el-ramallar-montesa.vercel.app/">
+<link rel="alternate" hreflang="es" href="https://el-ramallar-montesa.vercel.app/">
+<link rel="alternate" hreflang="ca" href="https://el-ramallar-montesa.vercel.app/va/">
+<link rel="alternate" hreflang="x-default" href="https://el-ramallar-montesa.vercel.app/">
+<meta name="theme-color" content="#141416">
+<link rel="icon" type="image/png" sizes="48x48" href="/img/favicon.png">
+<link rel="apple-touch-icon" href="/img/apple-touch-icon.png">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="es_ES">
+<meta property="og:locale:alternate" content="ca_ES">
+<meta property="og:site_name" content="El Ramallar">
+<meta property="og:title" content="El Ramallar · Restaurante con terraza y vistas al castillo en Montesa">
+<meta property="og:description" content="El Ramallar, restaurante en Montesa con terraza y vistas al castillo. Almuerzos, brasa de leña y rebanadas de pan rústico. Abierto de viernes a domingo.">
+<meta property="og:url" content="https://el-ramallar-montesa.vercel.app/">
+<meta property="og:image" content="https://el-ramallar-montesa.vercel.app/img/og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Restaurant","name":"El Ramallar","image":"https://el-ramallar-montesa.vercel.app/img/og.jpg","telephone":"+34609980700","address":{"@type":"PostalAddress","streetAddress":"Pda. del Castell, s/n","postalCode":"46692","addressLocality":"Montesa","addressRegion":"València","addressCountry":"ES"},"geo":{"@type":"GeoCoordinates","latitude":38.95119,"longitude":-0.65434},"openingHoursSpecification":[{"@type":"OpeningHoursSpecification","dayOfWeek":["Friday"],"opens":"12:45","closes":"23:59"},{"@type":"OpeningHoursSpecification","dayOfWeek":["Saturday"],"opens":"09:00","closes":"23:59"},{"@type":"OpeningHoursSpecification","dayOfWeek":["Sunday"],"opens":"09:00","closes":"18:00"}],"aggregateRating":{"@type":"AggregateRating","ratingValue":"4.4","reviewCount":"671"},"url":"https://el-ramallar-montesa.vercel.app/","inLanguage":"es"}</script>
+<!-- seo:end -->
 <title>El Ramallar · Restaurante con terraza y vistas al castillo en Montesa</title>
 <meta name="description" content="El Ramallar, restaurante en Montesa con terraza y vistas al castillo. Almuerzos, brasa de leña y rebanadas de pan rústico. Abierto de viernes a domingo.">
 <style>
@@ -53,8 +74,8 @@ nav a:hover{border-color:var(--oro)}
 .acc{display:flex;flex-wrap:wrap;gap:12px}
 .estado{display:inline-flex;align-items:center;gap:.6em;font-weight:800;font-size:.95rem}
 .estado::before{content:"";width:.75em;height:.75em;border-radius:50%;background:var(--piedra-h)}
-.estado.abierto::before{background:#2e9a52;box-shadow:0 0 0 4px rgba(46,154,82,.25)}
-.estado.cerrado::before{background:var(--bug)}
+.estado.on::before{background:#2e9a52;box-shadow:0 0 0 4px rgba(46,154,82,.25)}
+.estado.off::before{background:var(--bug)}
 .hero-foto{position:relative;margin-top:40px;margin-left:calc(50% - 50vw + 6vw);width:calc(100vw - 6vw);aspect-ratio:16/8;max-height:560px}
 .hero-foto img{width:100%;height:100%;object-fit:cover;object-position:60% 50%}
 .hero-foto .fili{width:150px;left:-24px;top:-30px;transform:rotate(0)}
@@ -223,6 +244,7 @@ footer small{opacity:.8}
 @media(min-width:900px){.barra{display:none}body{padding-bottom:0}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.guirnalda .halo{animation:none!important;opacity:.95}.guirnalda .bul{fill:#FFE3A1}.btn{transition:none}}
 #mapa iframe{width:100%;height:100%;min-height:320px;border:0;display:block}
+.idioma{margin-left:auto;margin-right:12px;font-weight:700;font-size:.85rem;text-decoration:none;border:2px solid currentColor;border-radius:4px;padding:.35em .6em;color:inherit}
 </style>
 <link rel="preload" href="/fonts/AlbertSans-400-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/fonts/Federo-400-latin.woff2" as="font" type="font/woff2" crossorigin>
@@ -240,7 +262,8 @@ footer small{opacity:.8}
       <a href="#horario">Horario</a>
     </nav>
     <a class="btn oro" href="#reservar">Reservar mesa</a>
-  </div>
+  <a class="idioma" href="/va/" hreflang="ca" lang="ca-ES-valencia" title="Veure en valencià">VA</a>
+</div>
 </header>
 
 <main>
@@ -481,16 +504,16 @@ footer small{opacity:.8}
     var d=ahora.dia,m=ahora.min,hoy=H[d],hecho=false,i;
     if(hoy){
       for(i=0;i<hoy.length;i++){
-        if(m>=hoy[i][0]&&m<hoy[i][1]){pon("abierto","Abierto ahora · cerramos a las "+hm(hoy[i][1]));hecho=true;break}
+        if(m>=hoy[i][0]&&m<hoy[i][1]){pon("on","Abierto ahora · cerramos a las "+hm(hoy[i][1]));hecho=true;break}
       }
       if(!hecho){
         for(i=0;i<hoy.length;i++){
-          if(m<hoy[i][0]&&hoy[i][0]>=480){pon("cerrado","Cerrado · abrimos hoy a las "+hm(hoy[i][0]));hecho=true;break}
+          if(m<hoy[i][0]&&hoy[i][0]>=480){pon("off","Cerrado · abrimos hoy a las "+hm(hoy[i][0]));hecho=true;break}
         }
       }
     }
     if(!hecho){
-      for(var k=1;k<=7;k++){var dd=(d+k)%7;if(H[dd]){var ab=H[dd][H[dd].length-1][0];pon("cerrado","Cerrado · abrimos "+(k===1?'mañana':'el '+dn[dd])+' a las '+hm(ab));break}}
+      for(var k=1;k<=7;k++){var dd=(d+k)%7;if(H[dd]){var ab=H[dd][H[dd].length-1][0];pon("off","Cerrado · abrimos "+(k===1?'mañana':'el '+dn[dd])+' a las '+hm(ab));break}}
     }
   }else{pon("","Consulta el horario")}
 

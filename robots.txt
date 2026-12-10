@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://el-ramallar-montesa.vercel.app/sitemap.xml
